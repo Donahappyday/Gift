@@ -1,0 +1,586 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Bouquet Just for You</title>
+
+    <!-- خطوط راقية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f8f8f8;
+            color: #555;
+            overflow-x: hidden;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 55px 20px 80px;
+        }
+
+
+        /* =========================
+           العنوان
+        ========================= */
+
+        .title {
+            text-align: center;
+
+            font-family: "Playfair Display", serif;
+
+            font-size: clamp(30px, 4vw, 48px);
+
+            font-weight: 600;
+
+            color: #963454;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 65px;
+        }
+
+
+        /* =========================
+           المنطقة الرئيسية
+        ========================= */
+
+        .bouquet-area {
+            position: relative;
+
+            width: 100%;
+
+            height: 650px;
+        }
+
+
+        /* =========================
+           المربع الوردي
+        ========================= */
+
+        .pink-box {
+
+            position: absolute;
+
+            left: 50%;
+            top: 45px;
+
+            transform: translateX(-50%);
+
+            width: 410px;
+            height: 510px;
+
+            background: #d993aa;
+
+            border-radius: 30px;
+
+            overflow: hidden;
+
+            z-index: 2;
+
+            box-shadow:
+                0 18px 40px rgba(100, 40, 60, 0.12);
+        }
+
+
+        /* =========================
+           صورة Flow.gif
+        ========================= */
+
+        .pink-box img {
+
+            width: 100%;
+            height: 100%;
+
+            display: block;
+
+            object-fit: contain;
+
+            border-radius: 30px;
+        }
+
+
+        /* =========================
+           مربعات الكلام
+        ========================= */
+
+        .message {
+
+            position: absolute;
+
+            background: #edf7f9;
+
+            border: 2px solid #d9e6e8;
+
+            border-radius: 18px;
+
+            padding: 16px 20px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            color: #555;
+
+            font-family: "Cormorant Garamond", serif;
+
+            font-size: 19px;
+
+            font-weight: 600;
+
+            line-height: 1.25;
+
+            letter-spacing: 0.2px;
+
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.06);
+
+            z-index: 5;
+
+            transition: 0.3s ease;
+        }
+
+        .message:hover {
+            transform: translateY(-4px);
+        }
+
+
+        /* =========================
+           الرسالة الأولى
+        ========================= */
+
+        .message-1 {
+
+            width: 285px;
+            min-height: 100px;
+
+            left: -5px;
+            top: -5px;
+        }
+
+
+        /* =========================
+           الرسالة الثانية
+        ========================= */
+
+        .message-2 {
+
+            width: 235px;
+            min-height: 90px;
+
+            right: -5px;
+            top: -25px;
+        }
+
+
+        /* =========================
+           الرسالة الثالثة
+        ========================= */
+
+        .message-3 {
+
+            width: 275px;
+            min-height: 100px;
+
+            left: -15px;
+            top: 250px;
+        }
+
+
+        /* =========================
+           الرسالة الرابعة
+        ========================= */
+
+        .message-4 {
+
+            width: 245px;
+            min-height: 95px;
+
+            right: -15px;
+            top: 225px;
+        }
+
+
+        /* =========================
+           الرسالة الخامسة
+        ========================= */
+
+        .message-5 {
+
+            width: 265px;
+            min-height: 95px;
+
+            left: 35px;
+            bottom: 0;
+        }
+
+
+        /* =========================
+           الرسالة السادسة
+        ========================= */
+
+        .message-6 {
+
+            width: 230px;
+            min-height: 90px;
+
+            right: 35px;
+            bottom: 15px;
+        }
+
+
+
+        /* ==================================
+           الهاتف
+        ================================== */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 35px 12px 60px;
+            }
+
+
+            .title {
+
+                font-size: 30px;
+
+                margin-bottom: 50px;
+
+                white-space: nowrap;
+            }
+
+
+            .bouquet-area {
+
+                height: 650px;
+            }
+
+
+            /* المربع الوردي */
+
+            .pink-box {
+
+                width: 58vw;
+
+                min-width: 235px;
+
+                max-width: 330px;
+
+                height: 420px;
+
+                top: 75px;
+
+                border-radius: 25px;
+            }
+
+
+            .pink-box img {
+
+                border-radius: 25px;
+            }
+
+
+            /* الكلام */
+
+            .message {
+
+                font-size: 14px;
+
+                line-height: 1.2;
+
+                padding: 11px 10px;
+
+                border-radius: 15px;
+            }
+
+
+            .message-1 {
+
+                width: 39vw;
+
+                min-width: 145px;
+
+                max-width: 190px;
+
+                min-height: 75px;
+
+                left: -5px;
+
+                top: 0;
+            }
+
+
+            .message-2 {
+
+                width: 34vw;
+
+                min-width: 130px;
+
+                max-width: 175px;
+
+                min-height: 70px;
+
+                right: -5px;
+
+                top: -20px;
+            }
+
+
+            .message-3 {
+
+                width: 38vw;
+
+                min-width: 145px;
+
+                max-width: 185px;
+
+                min-height: 80px;
+
+                left: -5px;
+
+                top: 245px;
+            }
+
+
+            .message-4 {
+
+                width: 34vw;
+
+                min-width: 130px;
+
+                max-width: 175px;
+
+                min-height: 80px;
+
+                right: -5px;
+
+                top: 225px;
+            }
+
+
+            .message-5 {
+
+                width: 38vw;
+
+                min-width: 145px;
+
+                max-width: 185px;
+
+                min-height: 75px;
+
+                left: 0;
+
+                bottom: 5px;
+            }
+
+
+            .message-6 {
+
+                width: 34vw;
+
+                min-width: 130px;
+
+                max-width: 175px;
+
+                min-height: 70px;
+
+                right: 0;
+
+                bottom: 15px;
+            }
+        }
+
+
+
+        /* ==================================
+           الهواتف الصغيرة
+        ================================== */
+
+        @media (max-width: 400px) {
+
+            .title {
+
+                font-size: 25px;
+
+                margin-bottom: 45px;
+            }
+
+
+            .bouquet-area {
+
+                height: 600px;
+            }
+
+
+            .pink-box {
+
+                width: 57vw;
+
+                min-width: 215px;
+
+                height: 390px;
+
+                top: 70px;
+            }
+
+
+            .message {
+
+                font-size: 12px;
+
+                padding: 9px 8px;
+            }
+
+
+            .message-1 {
+
+                width: 38vw;
+
+                min-width: 130px;
+
+                min-height: 70px;
+            }
+
+
+            .message-2 {
+
+                width: 33vw;
+
+                min-width: 120px;
+
+                min-height: 65px;
+            }
+
+
+            .message-3 {
+
+                width: 37vw;
+
+                min-width: 130px;
+
+                min-height: 75px;
+
+                top: 220px;
+            }
+
+
+            .message-4 {
+
+                width: 33vw;
+
+                min-width: 120px;
+
+                min-height: 75px;
+
+                top: 205px;
+            }
+
+
+            .message-5 {
+
+                width: 37vw;
+
+                min-width: 130px;
+
+                min-height: 70px;
+            }
+
+
+            .message-6 {
+
+                width: 33vw;
+
+                min-width: 120px;
+
+                min-height: 65px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="page">
+
+        <h1 class="title">
+            A Bouquet Just for You
+        </h1>
+
+
+        <div class="bouquet-area">
+
+
+            <!-- =================================
+                 الرسائل
+            ================================= -->
+
+
+            <div class="message message-1">
+                I think my favorite thing about you is that I can never get enough of you.
+            </div>
+
+
+            <div class="message message-2">
+                You’re effortlessly beautiful, and somehow that makes you even more attractive.
+            </div>
+
+
+            <div class="message message-3">
+                I could have a hundred reasons to look at you, but I only need one: you.
+            </div>
+
+
+            <div class="message message-4">
+                You’re not just pretty; there’s something about you that I can’t stop being drawn to.
+            </div>
+
+
+            <div class="message message-5">
+                I don’t know what’s more beautiful, your face or the way your heart is.
+            </div>
+
+
+            <div class="message message-6">
+                Your smile should honestly come with a warning—it’s dangerously attractive.
+            </div>
+
+
+
+            <!-- =================================
+                 الباقة
+            ================================= -->
+
+            <div class="pink-box">
+
+                <img src="Flow.gif" alt="Bouquet">
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</body>
+</html>

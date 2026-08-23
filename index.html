@@ -1,0 +1,449 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday 🎂</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+
+            background-image: url("images/background.jpg.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .content {
+            width: 100%;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            margin-top: -40px;
+        }
+
+
+        .sticker {
+            width: 180px;
+            height: auto;
+
+            margin-bottom: 20px;
+
+            border-radius: 20px;
+
+            transition: 0.4s ease;
+        }
+
+
+        .question {
+            color: #9b2028;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            text-align: center;
+
+            margin-bottom: 30px;
+
+            transition: 0.4s ease;
+        }
+
+
+        /* الأزرار */
+
+        .buttons {
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 45px;
+
+            width: 100%;
+
+            min-height: 70px;
+        }
+
+
+        .btn {
+            border: none;
+            outline: none;
+
+            border-radius: 50px;
+
+            padding: 14px 45px;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            color: white;
+
+            background: #e8899b;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 5px 15px rgba(0, 0, 0, 0.08);
+
+            transition:
+                transform 0.5s ease,
+                left 0.5s ease,
+                top 0.5s ease,
+                opacity 0.4s ease;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        /* YES */
+
+        .yes {
+            position: relative;
+
+            z-index: 5;
+
+            transform: scale(1);
+        }
+
+
+        /* NO في البداية طبيعي */
+
+        .no {
+            position: relative;
+
+            z-index: 10;
+
+            opacity: 0.65;
+        }
+
+
+        /* بعد أول ضغطة يصبح NO حر الحركة */
+
+        .no.moving {
+            position: fixed;
+        }
+
+
+        .hidden {
+            opacity: 0 !important;
+
+            transform: scale(0) !important;
+
+            pointer-events: none !important;
+        }
+
+
+        @media (max-width: 600px) {
+
+            .sticker {
+                width: 150px;
+            }
+
+            .question {
+                font-size: 22px;
+                padding: 0 20px;
+            }
+
+            .buttons {
+                gap: 15px;
+            }
+
+            .btn {
+                padding: 12px 28px;
+
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="content">
+
+
+        <!-- الاستيكر -->
+
+        <img
+            src="images/sticker1.gif"
+            class="sticker"
+            id="sticker"
+            alt="Sticker"
+        >
+
+
+        <!-- النص -->
+
+        <div
+            class="question"
+            id="question">
+
+            Do you want to see your gift?
+
+        </div>
+
+
+        <!-- الأزرار -->
+
+        <div class="buttons">
+
+            <button
+                class="btn yes"
+                id="yesBtn"
+                onclick="window.location.href='surprise.html'">
+
+                YES PLEASE
+
+            </button>
+
+
+            <button
+                class="btn no"
+                id="noBtn">
+
+                NO THANKS
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+
+
+    <script>
+
+
+        const noBtn =
+            document.getElementById("noBtn");
+
+
+        const yesBtn =
+            document.getElementById("yesBtn");
+
+
+        const sticker =
+            document.getElementById("sticker");
+
+
+        const question =
+            document.getElementById("question");
+
+
+        let clickCount = 0;
+
+
+
+        /* الاستيكرات */
+
+        const stickers = [
+
+            "images/sticker2.gif",
+
+            "images/sticker3.gif",
+
+            "images/sticker4.gif",
+
+            "images/sticker1.gif"
+
+        ];
+
+
+
+        /* النصوص */
+
+        const texts = [
+
+            "Are you sure? 🥺",
+
+            "Please don't say no! 😭",
+
+            "Come on, give me a chance! 🥹💕",
+
+            "You HAVE to see your gift! 🎁💗"
+
+        ];
+
+
+
+        /* عند الضغط على NO */
+
+        noBtn.addEventListener(
+            "click",
+            function () {
+
+
+                clickCount++;
+
+
+                /* تغيير النص */
+
+                question.textContent =
+                    texts[clickCount - 1];
+
+
+                /* تغيير الاستيكر */
+
+                sticker.src =
+                    stickers[clickCount - 1];
+
+
+
+                /* تكبير YES */
+
+                if (clickCount === 1) {
+
+                    yesBtn.style.transform =
+                        "scale(1.35)";
+
+                }
+
+
+                else if (clickCount === 2) {
+
+                    yesBtn.style.transform =
+                        "scale(1.70)";
+
+                }
+
+
+                else if (clickCount === 3) {
+
+                    yesBtn.style.transform =
+                        "scale(2.10)";
+
+                }
+
+
+                /* المرة الرابعة */
+
+                else if (clickCount === 4) {
+
+                    yesBtn.style.transform =
+                        "scale(2.50)";
+
+
+                    noBtn.classList.add("hidden");
+
+
+                    question.textContent =
+                        "Okay... now you HAVE to see your gift! 🎁💕";
+
+
+                    return;
+
+                }
+
+
+
+                /* أول مرة فقط:
+                   نحفظ مكان الزر الحالي */
+
+                if (!noBtn.classList.contains("moving")) {
+
+                    const rect =
+                        noBtn.getBoundingClientRect();
+
+
+                    noBtn.classList.add("moving");
+
+
+                    noBtn.style.left =
+                        rect.left + "px";
+
+
+                    noBtn.style.top =
+                        rect.top + "px";
+
+                }
+
+
+                /* تحريك NO */
+
+                moveNoButton();
+
+            }
+        );
+
+
+
+        /* تحريك NO */
+
+        function moveNoButton() {
+
+
+            const padding = 25;
+
+
+            const width =
+                noBtn.offsetWidth;
+
+
+            const height =
+                noBtn.offsetHeight;
+
+
+            const maxX =
+                window.innerWidth -
+                width -
+                padding;
+
+
+            const maxY =
+                window.innerHeight -
+                height -
+                padding;
+
+
+            const randomX =
+                Math.floor(
+                    Math.random() *
+                    (maxX - padding)
+                ) + padding;
+
+
+            const randomY =
+                Math.floor(
+                    Math.random() *
+                    (maxY - padding)
+                ) + padding;
+
+
+            noBtn.style.left =
+                randomX + "px";
+
+
+            noBtn.style.top =
+                randomY + "px";
+
+        }
+
+
+    </script>
+
+</body>
+</html>

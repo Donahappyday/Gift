@@ -1,0 +1,261 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>A song that reminds me of us</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #fbdfe8, #f9cfe0);
+    font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+  }
+
+  .card {
+    display: flex;
+    gap: 25px;
+    background: #ffe3ee;
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  /* ---------- Vinyl side ---------- */
+  .vinyl-panel {
+    background: #f7b8d1;
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vinyl-gif {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ---------- Video side ---------- */
+  .player-panel {
+    background: #f7b8d1;
+    border-radius: 20px;
+    padding: 20px 25px;
+    width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .title {
+    color: #b13d63;
+    font-size: 26px;
+    margin: 0 0 15px 0;
+    text-align: center;
+  }
+
+  .screen {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #1c1c1c;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  #youtube-player {
+    width: 100%;
+    height: 100%;
+  }
+
+  .controls {
+    width: 100%;
+    background: #e05e8c;
+    border-radius: 12px;
+    margin-top: 12px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .buttons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 12px;
+  }
+
+  .icon-btn {
+    background: none;
+    border: none;
+    color: #ffd9e8;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .play-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ffe3ee;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: #e05e8c;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 5px;
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #ffe3ee;
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Vinyl record side -->
+    <div class="vinyl-panel">
+      <img class="vinyl-gif" src="disc.gif" alt="Vinyl gif">
+    </div>
+
+    <!-- Video player side -->
+    <div class="player-panel">
+      <p class="title">A song that reminds me of us</p>
+
+      <div class="screen">
+        <div id="youtube-player"></div>
+      </div>
+
+      <div class="controls">
+        <div class="buttons">
+          <button class="icon-btn" id="backBtn">⏮</button>
+          <button class="play-btn" id="playBtn">▶</button>
+          <button class="icon-btn" id="forwardBtn">⏭</button>
+        </div>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  let player;
+  let progressTimer;
+
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  const firstScriptTag = document.getElementsByTagName("script")[0];
+  firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player("youtube-player", {
+      videoId: "pYLZstkP4Pg",
+      playerVars: {
+        playsinline: 1,
+        rel: 0,
+        controls: 1
+      },
+      events: {
+        onReady: onPlayerReady,
+        onStateChange: onPlayerStateChange
+      }
+    });
+  }
+
+  function onPlayerReady(event) {
+    console.log("YouTube Player Ready");
+  }
+
+  const playBtn = document.getElementById('playBtn');
+
+  function onPlayerStateChange(event) {
+    if (event.data === YT.PlayerState.PLAYING) {
+      playBtn.textContent = '⏸';
+      startProgress();
+    } else if (event.data === YT.PlayerState.PAUSED) {
+      playBtn.textContent = '▶';
+      stopProgress();
+    } else if (event.data === YT.PlayerState.ENDED) {
+      playBtn.textContent = '▶';
+      stopProgress();
+      progressFill.style.width = "100%";
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (!player) return;
+    const state = player.getPlayerState();
+    if (state === YT.PlayerState.PLAYING) {
+      player.pauseVideo();
+    } else {
+      player.playVideo();
+    }
+  });
+
+  document.getElementById('backBtn').addEventListener('click', () => {
+    if (!player) return;
+    const current = player.getCurrentTime();
+    player.seekTo(Math.max(0, current - 10), true);
+  });
+
+  document.getElementById('forwardBtn').addEventListener('click', () => {
+    if (!player) return;
+    const current = player.getCurrentTime();
+    player.seekTo(current + 10, true);
+  });
+
+  const progressFill = document.getElementById('progressFill');
+  const progressBar = document.getElementById('progressBar');
+
+  function startProgress() {
+    stopProgress();
+    progressTimer = setInterval(() => {
+      if (!player) return;
+      const duration = player.getDuration();
+      const current = player.getCurrentTime();
+      if (duration > 0) {
+        const pct = (current / duration) * 100;
+        progressFill.style.width = pct + '%';
+      }
+    }, 500);
+  }
+
+  function stopProgress() {
+    clearInterval(progressTimer);
+  }
+
+  progressBar.addEventListener('click', (e) => {
+    if (!player) return;
+    const rect = progressBar.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    const duration = player.getDuration();
+    player.seekTo(pct * duration, true);
+  });
+</script>
+
+</body>
+</html>

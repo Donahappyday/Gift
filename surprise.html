@@ -1,0 +1,261 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Made Just For You ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            font-family: "Fredoka", sans-serif;
+            text-align: center;
+
+            background-image: url("background.jpg.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            color: #a52d3b;
+
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 45px 20px;
+        }
+
+        /* العنوان */
+
+        h1 {
+            margin: 0;
+
+            font-size: 42px;
+            font-weight: 700;
+
+            opacity: 0;
+
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.2s;
+        }
+
+        /* النص */
+
+        .subtitle {
+            margin-top: 10px;
+
+            color: #a58b91;
+            font-size: 17px;
+
+            opacity: 0;
+
+            animation: fadeUp 0.8s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* البطاقات */
+
+        .cards {
+            width: min(950px, 100%);
+
+            margin: 45px auto 0;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 35px 40px;
+        }
+
+        .card {
+            height: 230px;
+
+            background: rgba(255, 247, 250, 0.88);
+
+            border: 3px solid #e8a3b3;
+            border-radius: 28px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            opacity: 0;
+
+            transform: translateY(35px) scale(0.95);
+
+            animation: cardAppear 0.7s ease forwards;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        /* ظهور كل بطاقة بالتدريج */
+
+        .card:nth-child(1) {
+            animation-delay: 0.8s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 1.05s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 1.3s;
+        }
+
+        /* حركة عند مرور الماوس */
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.02);
+
+            box-shadow:
+                0 12px 25px rgba(190, 100, 120, 0.18);
+        }
+
+        /* عند الضغط */
+
+        .card:active {
+            transform: scale(0.97);
+        }
+
+        .card img {
+            width: 80%;
+            height: 80%;
+
+            object-fit: contain;
+
+            pointer-events: none;
+        }
+
+        /* حركة العنوان والنص */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* حركة البطاقات */
+
+        @keyframes cardAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+        /* الجوال */
+
+        @media (max-width: 650px) {
+
+            .page {
+                padding: 35px 18px;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .subtitle {
+                font-size: 15px;
+            }
+
+            .cards {
+                margin-top: 35px;
+
+                grid-template-columns: 1fr;
+
+                gap: 25px;
+            }
+
+            .card {
+                height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <h1>
+            Made just for you ❤️
+        </h1>
+
+        <div class="subtitle">
+            Tap a card to open your surprise ✨
+        </div>
+
+
+        <div class="cards">
+
+            <!-- 🎀 ربطة الشعر -->
+            <div class="card" onclick="window.location.href='photo.html'">
+
+                <img
+                    src="camera.jpg"
+                    alt="Bow"
+                >
+
+            </div>
+
+
+            <!-- 🖼️ الصورتين -->
+            <div class="card" onclick="window.location.href='bouquet.html'">
+
+                <img
+                    src="letter.jpg"
+                    alt="Photos"
+                >
+
+            </div>
+
+
+            <!-- 💌 الرسالة -->
+            <div class="card" onclick="window.location.href='alkart.html'">
+
+                <img
+                    src="bow.jpg"
+                    alt="Letter"
+                >
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
